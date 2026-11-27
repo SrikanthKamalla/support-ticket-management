@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: helpdesk-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - helpdesk-network
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: helpdesk-server
+    ports:
+      - '5000:5000'
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongodb:27017/support-ticket-db
+      - JWT_SECRET=support_ticket_jwt_secret_2024_secure_key
+      - JWT_EXPIRE=7d
+      - NODE_ENV=production
+    depends_on:
+      - mongodb
+    networks:
+      - helpdesk-network
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+
+networks:
+  helpdesk-network:
+    driver: bridge

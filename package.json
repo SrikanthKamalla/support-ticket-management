@@ -1,0 +1,13 @@
+{
+  "name": "support-ticket-system",
+  "version": "1.0.0",
+  "description": "Mini Helpdesk System - Support Ticket Management",
+  "scripts": {
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "install-all": "cd server && npm install && cd ../client && npm install"
+  },
+  "keywords": ["helpdesk", "support", "tickets"],
+  "license": "MIT"
+}
